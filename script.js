@@ -22,64 +22,110 @@ document.addEventListener('DOMContentLoaded', function() {
         popupAnchor: [1, -34],
         shadowSize: [41, 41]
     });
-    
-    // Массив экологических точек
-    const ecoPoints = [
-        {
-            name: 'Гилёвская роща',
-            coords: [57.1680, 65.5420],
-            description: 'Памятник природы регионального значения. Лесопарк площадью около 200 га.',
-            category: 'Парк'
-        },
-        {
-            name: 'Река Тура',
-            coords: [57.1530, 65.5340],
-            description: 'Основная водная артерия города, приток реки Тобол.',
-            category: 'Водоём'
-        },
-        {
-            name: 'Затюменский парк',
-            coords: [57.1280, 65.4890],
-            description: 'Парк с озёрами и рекреационными зонами.',
-            category: 'Парк'
-        },
-        {
-            name: 'Александровский сад',
-            coords: [57.1520, 65.5320],
-            description: 'Исторический парк в центре города, основан в XIX веке.',
-            category: 'Парк'
-        },
-        {
-            name: 'Лесопарк Гагарина',
-            coords: [57.1410, 65.5650],
-            description: 'Крупный лесопарк с прогулочными зонами.',
-            category: 'Парк'
-        },
-        {
-            name: 'Озеро Андреевское',
-            coords: [57.0980, 65.3120],
-            description: 'Природный водоём, популярное место отдыха.',
-            category: 'Водоём'
-        }
-    ];
-    
-    // Добавляем маркеры на карту
-    ecoPoints.forEach(point => {
-        const marker = L.marker(point.coords, {icon: greenIcon}).addTo(map);
+        // Создаём кастомные иконки для разных категорий
+        const greenIcon = L.icon({
+            iconUrl: 'https://raw.githubusercontent.com/pointhi/leaflet-color-markers/master/img/marker-icon-2x-green.png',
+            shadowUrl: 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/0.7.7/images/marker-shadow.png',
+            iconSize: [25, 41],
+            iconAnchor: [12, 41],
+            popupAnchor: [1, -34],
+            shadowSize: [41, 41]
+        });
         
-        // Создаём содержимое попапа
-        const popupContent = `
-            <div style="min-width: 200px;">
-                <h3 style="margin: 0 0 10px 0; color: #11998e;">${point.name}</h3>
-                <p style="margin: 0 0 8px 0;"><strong>Категория:</strong> ${point.category}</p>
-                <p style="margin: 0;">${point.description}</p>
-            </div>
-        `;
+        const blueIcon = L.icon({
+            iconUrl: 'https://raw.githubusercontent.com/pointhi/leaflet-color-markers/master/img/marker-icon-2x-blue.png',
+            shadowUrl: 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/0.7.7/images/marker-shadow.png',
+            iconSize: [25, 41],
+            iconAnchor: [12, 41],
+            popupAnchor: [1, -34],
+            shadowSize: [41, 41]
+        });
         
-        marker.bindPopup(popupContent);
-    });
+        const yellowIcon = L.icon({
+            iconUrl: 'https://raw.githubusercontent.com/pointhi/leaflet-color-markers/master/img/marker-icon-2x-yellow.png',
+            shadowUrl: 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/0.7.7/images/marker-shadow.png',
+            iconSize: [25, 41],
+            iconAnchor: [12, 41],
+            popupAnchor: [1, -34],
+            shadowSize: [41, 41]
+        });    
     
-    // Подсчёт и вывод статистики в консоль
-    console.log(`Всего отмечено точек: ${ecoPoints.length}`);
-    console.log('Карта успешно загружена! 🗺️');
-});
+        // Массив экологических точек (ОБНОВЛЁННЫЕ КООРДИНАТЫ)
+        const ecoPoints = [
+            {
+                name: 'Гилёвская роща',
+                coords: [57.1892, 65.5234],  // Уточнённые координаты
+                description: 'Памятник природы регионального значения. Лесопарк площадью около 200 га в восточной части города.',
+                category: 'Лесопарк'
+            },
+            {
+                name: 'Река Тура (набережная)',
+                coords: [57.1524, 65.5345],  // Набережная в центре
+                description: 'Основная водная артерия города, приток реки Тобол. Протяженность в городе около 30 км.',
+                category: 'Водоём'
+            },
+            {
+                name: 'Затюменский парк',
+                coords: [57.1151, 65.4856],  // Южная часть города
+                description: 'Большой парк с озёрами, прогулочными зонами и спортивными площадками.',
+                category: 'Парк'
+            },
+            {
+                name: 'Александровский сад',
+                coords: [57.1558, 65.5268],  // Исторический центр
+                description: 'Исторический парк в центре города, основан в 1851 году. Памятник садово-паркового искусства.',
+                category: 'Парк'
+            },
+            {
+                name: 'Цветной бульвар',
+                coords: [57.1535, 65.5410],  // Центральная часть
+                description: 'Популярная пешеходная зона с фонтанами и клумбами.',
+                category: 'Парк'
+            },
+            {
+                name: 'Парк Победы',
+                coords: [57.1437, 65.5658],  // Восточная часть
+                description: 'Мемориальный парк с памятниками и аллеями.',
+                category: 'Парк'
+            },
+            {
+                name: 'Комсомольский сквер',
+                coords: [57.1532, 65.5289],  // Центр города
+                description: 'Небольшой сквер в центре с детской площадкой и лавочками.',
+                category: 'Сквер'
+            },
+            {
+                name: 'Озеро Андреевское',
+                coords: [57.0985, 65.3142],  // За городом (юго-запад)
+                description: 'Природный водоём, популярное место для отдыха и рыбалки.',
+                category: 'Водоём'
+            }
+        ];
+    
+    
+        // Добавляем маркеры на карту с разными иконками
+        ecoPoints.forEach(point => {
+            // Выбираем иконку в зависимости от категории
+            let icon;
+            if (point.category === 'Водоём') {
+                icon = blueIcon;
+            } else if (point.category === 'Сквер') {
+                icon = yellowIcon;
+            } else {
+                icon = greenIcon; // Парки и лесопарки
+            }
+            
+            const marker = L.marker(point.coords, {icon: icon}).addTo(map);
+            
+            // Создаём содержимое попапа
+            const popupContent = `
+                <div style="min-width: 200px;">
+                    <h3 style="margin: 0 0 10px 0; color: #11998e;">${point.name}</h3>
+                    <p style="margin: 0 0 8px 0;"><strong>Категория:</strong> ${point.category}</p>
+                    <p style="margin: 0;">${point.description}</p>
+                </div>
+            `;
+            
+            marker.bindPopup(popupContent);
+        });
+    
