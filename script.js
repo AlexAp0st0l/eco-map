@@ -8,7 +8,7 @@ document.addEventListener('DOMContentLoaded', function() {
     const map = L.map('map').setView(tyumenCenter, 12);
     
     // Добавляем тайлы OpenStreetMap
-    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    L.tileLayer('https://{s}.tile.openstreetmap.fr/hot/{z}/{x}/{y}.png', {
         attribution: '© OpenStreetMap contributors',
         maxZoom: 19
     }).addTo(map);
