@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Экологические точки Тюмени</title>
+    
+    <!-- Leaflet CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    
+    <!-- Наши стили -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Шапка -->
+    <header>
+        <div class="container">
+            <h1>🌿 Экологические точки Тюмени</h1>
+            <p class="subtitle">Интерактивная карта природных объектов</p>
+        </div>
+    </header>
+
+    <!-- Основной контент -->
+    <main>
+        <div class="container">
+            
+            <!-- Описание -->
+            <section class="intro">
+                <p>
+                    На этой карте отмечены важные экологические объекты Тюмени: 
+                    парки, водоёмы, заповедные зоны. Кликните на маркер, чтобы узнать подробности.
+                </p>
+            </section>
+
+            <!-- Карта -->
+            <section class="map-section">
+                <div id="map"></div>
+            </section>
+
+            <!-- Информация о точках -->
+            <section class="info">
+                <h2>📍 Отмеченные объекты</h2>
+                <div class="info-grid">
+                    <div class="info-card">
+                        <h3>🌲 Гилёвская роща</h3>
+                        <p>Памятник природы, лесопарк в черте города</p>
+                    </div>
+                    <div class="info-card">
+                        <h3>💧 Река Тура</h3>
+                        <p>Основная водная артерия города</p>
+                    </div>
+                    <div class="info-card">
+                        <h3>🏞️ Затюменский парк</h3>
+                        <p>Рекреационная зона с озёрами</p>
+                    </div>
+                    <div class="info-card">
+                        <h3>🌳 Александровский сад</h3>
+                        <p>Исторический парк в центре</p>
+                    </div>
+                </div>
+            </section>
+
+        </div>
+    </main>
+
+    <!-- Подвал -->
+    <footer>
+        <div class="container">
+            <p>© 2026 Алексей | Проект создан в рамках обучения веб-разработке</p>
+            <p class="tech-stack">Технологии: HTML, CSS, JavaScript, Leaflet.js</p>
+        </div>
+    </footer>
+
+    <!-- Leaflet JavaScript -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    
+    <!-- Наш скрипт -->
+    <script src="script.js"></script>
+</body>
+</html>
