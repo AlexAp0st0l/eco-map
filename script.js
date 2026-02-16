@@ -62,8 +62,8 @@ document.addEventListener('DOMContentLoaded', function() {
             category: 'Парк'
         },
         {
-            name: 'Александровский сад',
-            coords: [57.0929, 65.3401],
+            name: 'Загородный сад',
+            coords: [57.1581, 65.5673],
             description: 'Исторический парк в центре города, основан в 1851 году.',
             category: 'Парк'
         },
